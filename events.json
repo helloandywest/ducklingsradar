@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "sample": false,
+  "updated": "2026-12-04T18:40:00",
+  "lastSync": "2026-12-04T17:35:00Z",
+  "emailsRead": 22
+ },
+ "recurring": [
+  {
+   "weekday": 4,
+   "title": "Order next week's school lunches",
+   "details": "Order on Arbor before midnight.",
+   "action": true,
+   "scope": "school",
+   "from": "2026-12-03",
+   "until": "2027-07-21",
+   "skip": [
+    "2026-12-10"
+   ],
+   "source": "Lunch order reminder, 3 Dec"
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-11-20",
+   "title": "Ducklings Forest School",
+   "details": "Come in own clothes, dressed for the weather, with wellies or sturdy boots. Send school shoes in to change into. Back in time for lunch.",
+   "bring": [
+    "Wellies or walking boots",
+    "School shoes"
+   ],
+   "scope": "ducklings",
+   "source": "Forest School email"
+  },
+  {
+   "date": "2026-11-20",
+   "time": "12:00",
+   "title": "Christmas card orders: 20% commission deadline",
+   "details": "Order using the codes on the proof that came home. A second shop runs 20–30 Nov at 10% commission.",
+   "action": true,
+   "scope": "school",
+   "source": "FODS, Christmas cards",
+   "link": {
+    "url": "https://myfundraisinghub.com/welcome",
+    "label": "Order cards"
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "title": "Odd Socks Day",
+   "details": "Anti-Bullying Week: wear odd socks to school.",
+   "bring": [
+    "Odd socks"
+   ],
+   "scope": "school",
+   "source": "Odd Socks Day email"
+  },
+  {
+   "date": "2026-11-26",
+   "title": "Father Christmas beard countdown",
+   "details": "Your child brought home a paper Father Christmas with a numbered beard. Cut one section each day.",
+   "scope": "ducklings",
+   "source": "Ducklings – Santa, 26 Nov"
+  },
+  {
+   "date": "2026-12-02",
+   "title": "Movie night tickets close",
+   "details": "Book by end of school. £5 per child, includes crisps and a drink.",
+   "action": true,
+   "scope": "school",
+   "source": "FODS Movie Night",
+   "link": {
+    "url": "https://pta.events/fods-christmas-movie-2026",
+    "label": "Book tickets"
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "title": "Christmas movie night",
+   "details": "After school. Ducklings and KS1 watch festive short films. Collect at 5pm.",
+   "scope": "school",
+   "source": "FODS Movie Night"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "Elfridges order forms due",
+   "details": "Return forms for the children's Christmas shop. Spare forms at the office.",
+   "action": true,
+   "scope": "school",
+   "source": "Elfridges emails"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "FODS wreath-making workshop",
+   "details": "Evening, in the school hall. All materials included. Bring secateurs if you have them.",
+   "scope": "school",
+   "source": "Wreath Workshop email",
+   "link": {
+    "url": "https://pta.events/fods-wreath-workshop-2026",
+    "label": "Book a place"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Raffle hamper items",
+   "details": "Keep sending class-coloured items for the raffle hampers this week. Nut-free only.",
+   "reminder": true,
+   "scope": "school",
+   "source": "A few reminders"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "13:30",
+   "title": "Nativity: 'Angel Express'",
+   "details": "EYFS and KS1 performance. Time is 13:30 in the 4 Dec newsletter (an earlier email said 1:15pm). Cash collection towards costumes and props.",
+   "bring": [
+    "Cash for collection"
+   ],
+   "scope": "ducklings",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "13:30",
+   "title": "Nativity: 'Angel Express'",
+   "details": "Second performance. Time is 13:30 in the 4 Dec newsletter (an earlier email said 1:15pm). Cash collection.",
+   "bring": [
+    "Cash for collection"
+   ],
+   "scope": "ducklings",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Christmas jumper day",
+   "details": "Wear a Christmas jumper.",
+   "bring": [
+    "Christmas jumper"
+   ],
+   "scope": "school",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Christmas dinner",
+   "details": "Christmas dinner is the only lunch option today, even though Arbor still shows Chicken Korma and Pasta.",
+   "scope": "school",
+   "source": "Lunch emails, 3 Dec"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Elfridges Christmas shop",
+   "details": "The children's Christmas shop, run by FODS.",
+   "scope": "school",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Christmas raffle",
+   "details": "Drawn in assembly.",
+   "scope": "school",
+   "source": "A few reminders"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Author visit",
+   "details": "For Ducklings and Minnows.",
+   "scope": "ducklings",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "09:20",
+   "title": "Christmas church service",
+   "details": "At Debden Church.",
+   "scope": "school",
+   "source": "Newsletter, 4 Dec"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Last day of autumn term",
+   "details": "Based on the Essex County Council calendar. Check the school's own term dates for any early finish.",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "closed",
+   "title": "Christmas holidays: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)",
+   "until": "2027-01-01"
+  },
+  {
+   "date": "2027-01-04",
+   "title": "Spring term starts",
+   "details": "Based on the Essex County Council calendar. Check the school's own term dates for any INSET day.",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "14:30",
+   "title": "Making it Real: Nursery Rhymes and Story Telling",
+   "details": "Family literacy workshop in the Ducklings classroom. Tell the office if you don't want your family to take part in the project.",
+   "scope": "ducklings",
+   "source": "Making it Real letter",
+   "link": {
+    "url": "https://www.tlc-essex.info/",
+    "label": "Home learning ideas"
+   }
+  },
+  {
+   "date": "2027-02-15",
+   "type": "closed",
+   "title": "February half term: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)",
+   "until": "2027-02-19"
+  },
+  {
+   "date": "2027-03-03",
+   "time": "14:30",
+   "title": "Making it Real: Fun Ways to Make Marks",
+   "details": "Family literacy workshop in the Ducklings classroom.",
+   "scope": "ducklings",
+   "source": "Making it Real letter"
+  },
+  {
+   "date": "2027-03-26",
+   "type": "closed",
+   "title": "Easter holidays: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)",
+   "until": "2027-04-09"
+  },
+  {
+   "date": "2027-05-03",
+   "type": "closed",
+   "title": "May bank holiday: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)"
+  },
+  {
+   "date": "2027-05-31",
+   "type": "closed",
+   "title": "May half term: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)",
+   "until": "2027-06-04"
+  },
+  {
+   "date": "2027-07-22",
+   "type": "closed",
+   "title": "Summer holidays: no school",
+   "scope": "school",
+   "source": "Essex County Council term dates (check school calendar)",
+   "until": "2027-08-31"
+  }
+ ]
+}
