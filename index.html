@@ -99,6 +99,12 @@ button{font:inherit;cursor:pointer}
 .day.today .ev .t{color:#A3150D}
 .day.today .ev .bring{color:inherit}
 .day.today .ev .badge{background:var(--red);color:#fff}
+.ev .badge.chg{background:var(--green);color:var(--red)}
+.ev p.chgnote{color:var(--cream);margin-top:4px}
+.ev p.chgnote strong{font-weight:700}
+.ev p.chgnote s{opacity:.75}
+.ev p.chgby{font-size:12px;font-style:italic;margin-top:6px}
+.day.today .ev p.chgnote{color:inherit}
 .day.closed{background-repeat:no-repeat}
 .cl{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:18px;line-height:1}
 .cl .ns{font-weight:400}
@@ -152,15 +158,25 @@ function itemsOn(ds){
   const k=e=>e.time||'99';
   return [...ev,...rec].sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
 }
+/* Changes from the school: e.change = {date:"YYYY-MM-DD", note:"what changed", was?:"old detail"}.
+   The CHANGED label shows for 7 days after the change (and not after the event); the note itself stays. */
+function changeShown(e){
+  if(!e.change||!e.change.date)return false;
+  const until=iso(add(parse(e.change.date),7));
+  return todayIso<=until&&(!e.date||todayIso<=e.date);
+}
 function evHtml(e){
-  const badge=e.action?'TO DO':e.reminder?'REMINDER':'';
+  const chg=e.change&&e.change.note?e.change:null;
+  const badge=chg&&changeShown(e)?'CHANGED':e.action?'TO DO':e.reminder?'REMINDER':'';
   const bring=(e.bring||[]).map(esc).join(' · ');
-  return '<div class="ev">'+(badge?'<span class="badge">'+badge+'</span>':'')+
+  return '<div class="ev">'+(badge?'<span class="badge'+(badge==='CHANGED'?' chg':'')+'">'+badge+'</span>':'')+
     (e.time?'<div class="t">'+esc(e.time)+'</div>':'')+
     '<h3>'+esc(e.title)+'</h3>'+
+    (chg?'<p class="chgnote">'+(chg.was?'<s>'+esc(chg.was)+'</s> ':'')+'<strong>'+esc(chg.note)+'</strong></p>':'')+
     (e.details?'<p>'+esc(e.details)+'</p>':'')+
     (bring?'<p class="bring">Bring: '+bring+'</p>':'')+
     (e.link&&/^https:\/\//.test(e.link.url||'')?'<a class="lnk" href="'+esc(e.link.url)+'" target="_blank" rel="noopener">'+esc(e.link.label||'More info')+' →</a>':'')+
+    (chg?'<p class="chgby">Updated by the school on '+esc(fmt(parse(chg.date),{day:'numeric',month:'short'}))+'</p>':'')+
     '</div>';
 }
 /* Holiday title on two lines: "Christmas holidays" / "No school" */
