@@ -1,9 +1,9 @@
 {
  "meta": {
   "sample": false,
-  "updated": "2026-12-07T10:52:00",
-  "lastSync": "2026-12-04T17:35:00Z",
-  "emailsRead": 22
+  "updated": "2026-12-07T12:58:00",
+  "lastSync": "2026-12-07T12:58:00Z",
+  "emailsRead": 2
  },
  "recurring": [
   {
@@ -107,6 +107,17 @@
    "source": "Elfridges emails"
   },
   {
+   "date": "2026-12-04",
+   "title": "Forest School",
+   "details": "Send them in to school in their own clothes and dressed for the weather. They leave after the register and return in time for lunch, and can stay in their clothes for the rest of the day.",
+   "bring": [
+    "Wellies or sturdy walking boots",
+    "School shoes"
+   ],
+   "scope": "ducklings",
+   "source": "Email, 2 Dec"
+  },
+  {
    "date": "2026-12-07",
    "title": "FODS wreath-making workshop",
    "details": "Evening, in the school hall. All materials included. Bring secateurs if you have them.",
@@ -129,23 +140,23 @@
    "date": "2026-12-08",
    "time": "13:30",
    "title": "Nativity: 'Angel Express'",
-   "details": "EYFS and KS1 performance. Time is 13:30 in the 4 Dec newsletter (an earlier email said 1:15pm). Cash collection towards costumes and props.",
+   "details": "EYFS and KS1 performance. The school has confirmed both performances are at 13:30. Cash collection towards costumes and props.",
    "bring": [
     "Cash for collection"
    ],
    "scope": "ducklings",
-   "source": "Newsletter, 4 Dec"
+   "source": "Email, 7 Dec"
   },
   {
    "date": "2026-12-09",
    "time": "13:30",
    "title": "Nativity: 'Angel Express'",
-   "details": "Second performance. Time is 13:30 in the 4 Dec newsletter (an earlier email said 1:15pm). Cash collection.",
+   "details": "Second performance, at 13:30 (confirmed by the school). Cash collection.",
    "bring": [
     "Cash for collection"
    ],
    "scope": "ducklings",
-   "source": "Newsletter, 4 Dec"
+   "source": "Email, 7 Dec"
   },
   {
    "date": "2026-12-10",
