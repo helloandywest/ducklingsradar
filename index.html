@@ -95,6 +95,12 @@ button{font:inherit;cursor:pointer}
 .ev .lnk{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:4px 14px;border-radius:999px;background:var(--pink);color:var(--red);font-family:"Inter Tight",sans-serif;font-weight:700;font-size:14px;text-decoration:none;transition:background-color .15s,transform .12s}
 @media(hover:hover){.ev .lnk:hover{background:var(--cream)}}
 .ev .lnk:active,.ev .lnk:hover:active{background:var(--green);transform:scale(.98)}
+.ev .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ev .ctas .lnk{margin-top:0}
+.ev .lnk.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px var(--pink)}
+@media(hover:hover){.ev .lnk.sec:hover{background:var(--cream);color:var(--red);box-shadow:none}}
+.ev .lnk.sec:active,.ev .lnk.sec:hover:active{background:var(--green);color:var(--red);box-shadow:none}
+.day.today .ev .lnk.sec{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .ev .bring{border-top:1.5px dashed var(--rule);margin-top:8px;padding-top:6px;color:var(--cream);font-weight:700;font-size:14px}
 .ev p.meta,.day.today .ev p.meta{font-size:13px;margin-top:4px;color:var(--dim)}
 .labels{display:none}
@@ -168,6 +174,31 @@ function changeShown(e){
   const until=iso(add(parse(e.change.date),7));
   return todayIso<=until&&(!e.date||todayIso<=e.date);
 }
+/* Buttons: "Add to calendar" (primary, for events with "calendar": true) then the event's link (secondary when both show). */
+function icsHref(e){
+  const ics=v=>String(v??'').replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const d=e.date.replace(/-/g,'');
+  let when;
+  if(e.time){
+    const[h,m]=e.time.split(':').map(Number),end=e.end||(pad((h+1)%24)+':'+pad(m));
+    when='DTSTART:'+d+'T'+pad(h)+pad(m)+'00\r\nDTEND:'+d+'T'+end.replace(':','')+'00';
+  }else{
+    when='DTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+iso(add(parse(e.date),1)).replace(/-/g,'');
+  }
+  const desc=[e.details,(e.bring||[]).length?'Bring: '+e.bring.join(', '):'',e.link&&e.link.url||''].filter(Boolean).join('\n');
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ducklings Radar//EN','BEGIN:VEVENT',
+    'UID:'+d+'-'+String(e.title).replace(/[^A-Za-z0-9]+/g,'-').toLowerCase()+'@ducklingsradar',
+    'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+    when,'SUMMARY:'+ics(e.title),desc?'DESCRIPTION:'+ics(desc):'',
+    'LOCATION:'+ics(e.location||'Debden C of E Primary Academy'),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(txt);
+}
+function ctas(e){
+  const link=e.link&&/^https:\/\//.test(e.link.url||'')?e.link:null,cal=e.calendar&&e.date;
+  const b=(cal?'<a class="lnk" href="'+icsHref(e)+'" download="'+esc(String(e.title).replace(/[^\w ]+/g,'').trim()||'event')+'.ics">Add to calendar</a>':'')+
+    (link?'<a class="lnk'+(cal?' sec':'')+'" href="'+esc(link.url)+'" target="_blank" rel="noopener">'+esc(link.label||'More info')+' →</a>':'');
+  return b?'<div class="ctas">'+b+'</div>':'';
+}
 function evHtml(e){
   const chg=e.change&&e.change.note?e.change:null;
   const badge=chg&&changeShown(e)?'CHANGED':e.action?'TO DO':e.reminder?'REMINDER':'';
@@ -178,7 +209,7 @@ function evHtml(e){
     (chg?'<p class="chgnote">'+(chg.was?'<s>'+esc(chg.was)+'</s> ':'')+'<strong>'+esc(chg.note)+'</strong></p>':'')+
     (e.details?'<p>'+esc(e.details)+'</p>':'')+
     (bring?'<p class="bring">Bring: '+bring+'</p>':'')+
-    (e.link&&/^https:\/\//.test(e.link.url||'')?'<a class="lnk" href="'+esc(e.link.url)+'" target="_blank" rel="noopener">'+esc(e.link.label||'More info')+' →</a>':'')+
+    ctas(e)+
     (chg?'<p class="chgby">Updated by the school on '+esc(fmt(parse(chg.date),{day:'numeric',month:'short'}))+'</p>':'')+
     '</div>';
 }

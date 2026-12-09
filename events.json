@@ -265,7 +265,9 @@
    "link": {
     "url": "https://www.tlc-essex.info/",
     "label": "Home learning ideas"
-   }
+   },
+   "calendar": true,
+   "location": "Ducklings classroom, Debden C of E Primary Academy"
   },
   {
    "date": "2027-02-15",
