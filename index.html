@@ -103,6 +103,10 @@ button{font:inherit;cursor:pointer}
 .day.today .ev .lnk.sec{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .ev .calmenu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
 .ev .calmenu[hidden]{display:none}
+.ev .calmenu .lnk{min-height:28px;padding:3px 11px;font-size:11px}
+.ev .calmenu .lnk.sec{box-shadow:inset 0 0 0 1.2px var(--pink)}
+.day.today .ev .calmenu .lnk.sec{box-shadow:inset 0 0 0 1.2px var(--red)}
+@media(hover:hover){.ev .calmenu .lnk.sec:hover{box-shadow:none}}
 .ev button.lnk{border:0;cursor:pointer}
 .ev .calbtn .car{display:inline-block;margin-left:6px;transition:transform .15s}
 .ev .calbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
