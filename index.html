@@ -101,6 +101,11 @@ button{font:inherit;cursor:pointer}
 @media(hover:hover){.ev .lnk.sec:hover{background:var(--cream);color:var(--red);box-shadow:none}}
 .ev .lnk.sec:active,.ev .lnk.sec:hover:active{background:var(--green);color:var(--red);box-shadow:none}
 .day.today .ev .lnk.sec{color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.ev .calmenu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.ev .calmenu[hidden]{display:none}
+.ev button.lnk{border:0;cursor:pointer}
+.ev .calbtn .car{display:inline-block;margin-left:6px;transition:transform .15s}
+.ev .calbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .ev .bring{border-top:1.5px dashed var(--rule);margin-top:8px;padding-top:6px;color:var(--cream);font-weight:700;font-size:14px}
 .ev p.meta,.day.today .ev p.meta{font-size:13px;margin-top:4px;color:var(--dim)}
 .labels{display:none}
@@ -174,7 +179,7 @@ function changeShown(e){
   const until=iso(add(parse(e.change.date),7));
   return todayIso<=until&&(!e.date||todayIso<=e.date);
 }
-/* Buttons: "Add to calendar" (primary, for events with "calendar": true) then the event's link (secondary when both show). */
+/* Buttons: "Add to calendar" (primary, for events with "calendar": true; opens Google / Outlook / Apple choices) then the event's link (secondary when both show). */
 function icsHref(e){
   const ics=v=>String(v??'').replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
   const d=e.date.replace(/-/g,'');
@@ -193,12 +198,43 @@ function icsHref(e){
     'LOCATION:'+ics(e.location||'Debden C of E Primary Academy'),'END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
   return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(txt);
 }
+/* Calendar links: Google and Outlook open their "new event" pages; Apple (and anything else) gets an .ics file. Times are London local. */
+function calTimes(e){
+  const d=e.date.replace(/-/g,'');
+  if(!e.time)return{allDay:true,d,next:iso(add(parse(e.date),1)).replace(/-/g,''),s:e.date,n:iso(add(parse(e.date),1))};
+  const[h,m]=e.time.split(':').map(Number),end=e.end||(pad((h+1)%24)+':'+pad(m));
+  return{allDay:false,d,st:pad(h)+pad(m)+'00',en:end.replace(':','')+'00',s:e.date+'T'+pad(h)+':'+pad(m)+':00',n:e.date+'T'+end+':00'};
+}
+function calDesc(e){return[e.details,(e.bring||[]).length?'Bring: '+e.bring.join(', '):'',e.link&&e.link.url||''].filter(Boolean).join('\n')}
+function googleHref(e){
+  const t=calTimes(e),q=new URLSearchParams({action:'TEMPLATE',text:e.title,
+    dates:t.allDay?t.d+'/'+t.next:t.d+'T'+t.st+'/'+t.d+'T'+t.en,details:calDesc(e),
+    location:e.location||'Debden C of E Primary Academy',ctz:'Europe/London'});
+  return 'https://calendar.google.com/calendar/render?'+q.toString();
+}
+function outlookHref(e){
+  const t=calTimes(e),q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:e.title,
+    startdt:t.s,enddt:t.n,body:calDesc(e),location:e.location||'Debden C of E Primary Academy'});
+  if(t.allDay)q.set('allday','true');
+  return 'https://outlook.live.com/calendar/0/deeplink/compose?'+q.toString();
+}
+let calSeq=0;
 function ctas(e){
-  const link=e.link&&/^https:\/\//.test(e.link.url||'')?e.link:null,cal=e.calendar&&e.date;
-  const b=(cal?'<a class="lnk" href="'+icsHref(e)+'" download="'+esc(String(e.title).replace(/[^\w ]+/g,'').trim()||'event')+'.ics">Add to calendar</a>':'')+
+  const link=e.link&&/^https:\/\//.test(e.link.url||'')?e.link:null,cal=e.calendar&&e.date,id='cal'+(++calSeq);
+  const b=(cal?'<button type="button" class="lnk calbtn" aria-expanded="false" aria-controls="'+id+'">Add to calendar<span class="car" aria-hidden="true">▾</span></button>':'')+
+    (cal?'<div class="calmenu" id="'+id+'" hidden>'+
+      '<a class="lnk sec" href="'+esc(googleHref(e))+'" target="_blank" rel="noopener">Google</a>'+
+      '<a class="lnk sec" href="'+esc(outlookHref(e))+'" target="_blank" rel="noopener">Outlook</a>'+
+      '<a class="lnk sec" href="'+icsHref(e)+'" download="'+esc(String(e.title).replace(/[^\w ]+/g,'').trim()||'event')+'.ics">Apple / other</a>'+
+    '</div>':'')+
     (link?'<a class="lnk'+(cal?' sec':'')+'" href="'+esc(link.url)+'" target="_blank" rel="noopener">'+esc(link.label||'More info')+' →</a>':'');
   return b?'<div class="ctas">'+b+'</div>':'';
 }
+document.addEventListener('click',ev=>{
+  const btn=ev.target.closest&&ev.target.closest('.calbtn');if(!btn)return;
+  const menu=document.getElementById(btn.getAttribute('aria-controls'));if(!menu)return;
+  const open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+});
 function evHtml(e){
   const chg=e.change&&e.change.note?e.change:null;
   const badge=chg&&changeShown(e)?'CHANGED':e.action?'TO DO':e.reminder?'REMINDER':'';
