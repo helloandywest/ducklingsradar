@@ -1,8 +1,8 @@
 {
  "meta": {
   "sample": false,
-  "updated": "2026-12-09T14:38:39",
-  "lastSync": "2026-12-09T14:38:39Z",
+  "updated": "2026-12-09T15:38:44",
+  "lastSync": "2026-12-09T15:38:44Z",
   "emailsRead": 1
  },
  "recurring": [
@@ -173,13 +173,13 @@
   },
   {
    "date": "2026-12-10",
-   "title": "Christmas jumper day",
-   "details": "Wear a Christmas jumper.",
+   "title": "Non-uniform Christmas jumper day",
+   "details": "Children can come in non-uniform with a Christmas jumper.",
    "bring": [
     "Christmas jumper"
    ],
    "scope": "school",
-   "source": "Newsletter, 4 Dec"
+   "source": "Newsletter, 4 Dec; Email, 9 Dec"
   },
   {
    "date": "2026-12-10",
@@ -209,9 +209,9 @@
   {
    "date": "2026-12-11",
    "title": "Christmas raffle",
-   "details": "Drawn in assembly. Return your raffle tickets before assembly to be in the draw.",
+   "details": "FODS raffle drawn in assembly on Friday afternoon. Return your raffle tickets before assembly to be in the draw.",
    "scope": "school",
-   "source": "A few reminders; WhatsApp, 8 Dec",
+   "source": "A few reminders; WhatsApp, 8 Dec; Email, 9 Dec",
    "action": true
   },
   {
