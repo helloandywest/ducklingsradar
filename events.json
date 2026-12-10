@@ -1,9 +1,9 @@
 {
  "meta": {
   "sample": false,
-  "updated": "2026-12-10T08:38:45",
-  "lastSync": "2026-12-10T08:38:45Z",
-  "emailsRead": 1
+  "updated": "2026-12-10T14:38:51",
+  "lastSync": "2026-12-10T14:38:51Z",
+  "emailsRead": 2
  },
  "recurring": [
   {
@@ -32,6 +32,7 @@
    "from": "2026-12-07",
    "until": "2027-07-21",
    "skip": [
+    "2026-12-11",
     "2026-12-18"
    ],
    "manual": true,
@@ -218,10 +219,28 @@
   {
    "date": "2026-12-11",
    "title": "Christmas raffle",
-   "details": "FODS raffle drawn in assembly on Friday afternoon. Return your raffle tickets before assembly to be in the draw.",
+   "details": "FODS raffle drawn at the Key Stage 2 assembly on Friday afternoon. Send any last-minute donations or raffle tickets in on Friday morning.",
    "scope": "school",
-   "source": "A few reminders; WhatsApp, 8 Dec; Email, 9 Dec",
-   "action": true
+   "source": "A few reminders; WhatsApp, 8 Dec; Emails, 9-10 Dec",
+   "action": true,
+   "bring": [
+    "Raffle tickets and any last-minute donations"
+   ],
+   "change": {
+    "date": "2026-12-10",
+    "note": "Last-minute raffle donations and tickets can still go in on Friday morning."
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Cancelled: Forest School",
+   "details": "No Forest School for Ducklings this Friday. Send them in school uniform.",
+   "scope": "ducklings",
+   "change": {
+    "date": "2026-12-10",
+    "note": "Forest School is off this Friday because the Forest School leader is unwell: send children in uniform."
+   },
+   "source": "Email, 10 Dec"
   },
   {
    "date": "2026-12-14",
