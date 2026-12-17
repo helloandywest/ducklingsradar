@@ -1,9 +1,9 @@
 {
  "meta": {
   "sample": false,
-  "updated": "2026-12-15T13:40:00",
-  "lastSync": "2026-12-15T13:40:00Z",
-  "emailsRead": 1
+  "updated": "2026-12-17T10:38:48",
+  "lastSync": "2026-12-17T10:38:48Z",
+  "emailsRead": 2
  },
  "recurring": [
   {
@@ -250,6 +250,14 @@
    "source": "Newsletter, 4 Dec"
   },
   {
+   "date": "2026-12-17",
+   "title": "Order lunches for 7–8 and 11–13 Jan",
+   "details": "Order on Arbor before midnight tonight, for Thursday 7, Friday 8, and Monday 11 to Wednesday 13 January.",
+   "action": true,
+   "scope": "school",
+   "source": "Lunch order reminder, 17 Dec"
+  },
+  {
    "date": "2026-12-18",
    "title": "Last day of autumn term",
    "details": "Based on the Essex County Council calendar. Check the school's own term dates for any early finish.",
@@ -260,9 +268,9 @@
    "date": "2026-12-18",
    "time": "09:20",
    "title": "Christmas church service",
-   "details": "At Debden Church. Ducklings and KS1 will sing a song from the Nativity. Only one KS2 parent or carer per family can attend, because of the church's fire safety limit.",
+   "details": "At Debden Church. Ducklings and KS1 will sing a song from the Nativity. Only one family member per KS2 child can attend, because of the church's fire safety limit.",
    "scope": "school",
-   "source": "Email, 7 Dec (Head Teacher)",
+   "source": "Email, 7 Dec (Head Teacher); Email, 17 Dec",
    "change": {
     "date": "2026-12-07",
     "note": "Reception and KS1 parents, including Ducklings, can no longer attend."
