@@ -1,9 +1,9 @@
 {
  "meta": {
   "sample": false,
-  "updated": "2026-12-17T10:38:48",
-  "lastSync": "2026-12-17T10:38:48Z",
-  "emailsRead": 2
+  "updated": "2026-12-18T15:38:51",
+  "lastSync": "2026-12-18T15:38:51Z",
+  "emailsRead": 1
  },
  "recurring": [
   {
@@ -281,15 +281,20 @@
    "type": "closed",
    "title": "Christmas holidays: no school",
    "scope": "school",
-   "source": "Essex County Council term dates (check school calendar)",
-   "until": "2027-01-01"
+   "source": "Newsletter, 18 Dec",
+   "until": "2027-01-04"
   },
   {
-   "date": "2027-01-04",
+   "date": "2027-01-05",
    "title": "Spring term starts",
-   "details": "Based on the Essex County Council calendar. Check the school's own term dates for any INSET day.",
+   "details": "Children return on Tuesday 5 January.",
    "scope": "school",
-   "source": "Essex County Council term dates (check school calendar)"
+   "source": "Newsletter, 18 Dec",
+   "change": {
+    "date": "2026-12-18",
+    "note": "The school says children return on Tuesday 5 January, not Monday 4 January.",
+    "was": "Monday 4 January"
+   }
   },
   {
    "date": "2027-01-13",
